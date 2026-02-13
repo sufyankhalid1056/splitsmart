@@ -1,0 +1,116 @@
+{% extends "main/layout.html" %}
+
+{% block title %}
+        <title>SplitSmart | Group | {{ group.name }}</title>
+{% endblock %}
+
+{% load static %}
+
+{% block body %}
+
+{% load static %}
+
+<div class="ss-container">
+
+    <div class="ss-main ss-card">
+        <div class="group-header">
+            <div>
+                <div style="font-size:1.25rem; font-weight:800;">{{ group.name }}</div>
+                <div class="participants" style="margin-top:6px;">
+                    {% for participant in group.participants.all %}
+                        <span class="participant-badge">{{ participant.username }}</span>
+                    {% empty %}
+                        <span class="muted">No participants</span>
+                    {% endfor %}
+                </div>
+            </div>
+            <div style="text-align:right; color:#556070;">
+                <div><strong>{{ group.participants.count }}</strong> members</div>
+                <div style="margin-top:6px;"><strong>Total:</strong> <span class="amount">{{ sum|default:'0.00' }}</span></div>
+            </div>
+        </div>
+
+            <div id="expenses" class="expenses-area" style="flex:1; padding:6px 2px 12px 2px;">
+            {% for expense in group.expenses.all %}
+                <div class="expense-item {% if request.user.is_authenticated and expense.payer.id == request.user.id %}mine{% else %}their{% endif %}">
+                    <div class="expense-meta">
+                        <div><strong>{{ expense.payer.username }}</strong> <span class="muted">• {{ expense.created_at|date:"M j, H:i" }}</span></div>
+                        <div class="amount">{{ expense.amount }}</div>
+                    </div>
+                    <div style="margin-top:6px; font-weight:600;">{{ expense.description|default:expense.title }}</div>
+                    {% if expense.shares.count %}
+                        <div style="margin-top:8px; font-size:0.9rem; color:#4b5563;">
+                            Split between: {% for s in expense.shares.all %} <span style="margin-right:8px;">{{ s.user.username }} ({{ s.amount }})</span> {% endfor %}
+                        </div>
+                    {% endif %}
+                    {% if expense.payer == user %}
+                        <div style="display: flex; justify-content: space-between; align-items: center; margin-top: 12px;">
+                            <a class="btn btn-sm btn-outline-danger" href="{% url 'delete_expense' group.id expense.id %}">Delete</a>
+                        </div>
+                    {% endif %}
+                </div>
+            {% empty %}
+                <div style="text-align:center; padding:30px 0; color:#7b8794;">No expenses yet — add one below.</div>
+            {% endfor %}
+        </div>
+
+        <form action="{% url 'add_expense' group.id %}" method="post" style="display:flex; gap:8px; align-items:center; padding-top:8px; border-top:1px solid #eef2f7; margin-top:8px;">
+            {% csrf_token %}
+            <input type="text" name="title" placeholder="Expense title" required style="flex:1; padding:10px; border-radius:8px; border:1px solid #e6eefc; outline:none;">
+            <input type="number" name="amount" placeholder="Amount" step="0.01" required style="width:120px; padding:10px; border-radius:8px; border:1px solid #e6eefc;">
+            <button type="submit" style="background:#0b76ff; color:#fff; border:none; padding:10px 14px; border-radius:8px; font-weight:700; cursor:pointer;">Add</button>
+        </form>
+    </div>
+
+    <aside class="ss-side">
+        <div class="ss-card" style="padding:14px 12px; margin-bottom:12px;">
+            <h3 style="margin:0 0 10px 0;">Balances</h3>
+            <ul class="balances-list">
+                {% for p, amt in balances.items %}
+                    <li class="balance-row">
+                        <div style="display:flex; gap:12px; align-items:center;"><div style="width:36px; height:36px; border-radius:50%; background:#eef2ff; display:flex; align-items:center; justify-content:center; font-weight:700;">{{ p.username|slice:":1"|upper }}</div><div>{{ p.username }}</div></div>
+                        <div>
+                            {% if amt > 0 %}
+                                <span class="owed">+{{ amt }}</span>
+                            {% elif amt < 0 %}
+                                <span class="owes">-{{ amt }}</span>
+                            {% else %}
+                                <span class="muted">Settled</span>
+                            {% endif %}
+                        </div>
+                    </li>
+                {% empty %}
+                    <li class="muted">No participants</li>
+                {% endfor %}
+            </ul>
+        </div>
+
+        <div class="ss-card" style="padding:12px;">
+            <h3 style="margin:0 0 10px 0;">Suggested payments</h3>
+            <ul class="settlement-list">
+                {% for from_user, to_user, amount in settlements %}
+                    <li class="settlement-item">
+                        <div style="display:flex; gap:10px; align-items:center;"><strong>{{ from_user.username }}</strong> → <strong>{{ to_user.username }}</strong></div>
+                        <div class="amount">{{ amount }}</div>
+                            <div>
+                                <form action="{% url 'record_payment' group.id %}" method="post" style="display:inline;">
+                                    {% csrf_token %}
+                                    <input type="hidden" name="from_user" value="{{ from_user.id }}">
+                                    <input type="hidden" name="to_user" value="{{ to_user.id }}">
+                                    <input type="hidden" name="amount" value="{{ amount }}">
+                                    {% if user.id == from_user.id %}
+                                        <button type="submit" class="btn btn-primary btn-mark-paid" data-confirm="Record this settlement as paid?">I paid</button>
+                                    {% endif %}
+                                </form>
+                            </div>
+                        </li>
+                {% empty %}
+                    <li class="muted">Nothing to settle</li>
+                {% endfor %}
+            </ul>
+        </div>
+    </aside>
+
+</div>
+
+{% endblock %}

@@ -1,0 +1,49 @@
+{% extends "main/layout.html" %}
+
+{% block title %}
+    <title>SplitSmart | Register</title>
+{% endblock %}
+
+{% load static %}
+
+{% block body %}
+
+    <div class="d-flex justify-content-center align-items-center min-vh-100 bg-light">
+        <div class="card shadow-sm p-4" style="min-width: 400px; max-width: 500px; width: 100%;">
+            <form action="{% url 'register' %}" method="post">
+                <div class="container"> 
+                    {% csrf_token %}
+                    <h1>Sign Up</h1>
+                    <hr>
+                    <div class="form-group"> 
+                        {% if message %}
+                        <div class="alert alert-warning"> 
+                            {{ message }}
+                        </div>
+                        {% endif %}
+                        
+                        <label for="username"><b>Username: </b></label>
+                        <input type="text" class="form-control" placeholder="Enter Username" name="username" required>
+                        <label for="email"><b>Email: </b></label>
+                        <input type="text" class="form-control" placeholder="Enter Email" name="email" required> 
+                        <label for="firstname"><b>First Name: </b></label>
+                        <input type="text" class="form-control" placeholder="Enter First Name" name="firstname" required> 
+                        <label for="lastname"><b>Last Name: </b></label>
+                        <input type="text" class="form-control" placeholder="Enter Last Name" name="lastname" required> 
+                        <label for="password"><b>Password: </b></label>
+                        <input type="password" class="form-control" placeholder="Enter Password" name="password" required>
+                        <label for="password"><b>Confirm Password: </b></label>
+                        <input type="password" class="form-control" placeholder="Retype Password" name="confirm_password" required>
+                        <label for="profile_image"><b>Profile Image: </b></label>
+                        <input type="file" class="form-control" placeholder="Upload your profile picture" name="profile_image">
+                        <hr>
+                        <button class="btn btn-primary" type="submit">Sign up</button> 
+
+                        Already have an account? <a href="{% url 'login' %}">Log In here.</a>
+                    </div>
+                </div>
+            </form>
+        </div>
+    </div>
+
+{% endblock %}

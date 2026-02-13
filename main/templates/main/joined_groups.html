@@ -1,0 +1,39 @@
+{% extends "main/layout.html" %}
+
+{% block title %}
+    <title>SplitSmart | Groups</title>
+{% endblock %}
+
+{% load static %}
+
+{% block body %}
+
+    <div class="container my-5">
+        <div class="d-flex justify-content-between align-items-center mb-4">
+            <h2>Your Groups</h2>
+            <a href="{% url 'group_add' %}" class="btn btn-primary">Create New Group</a>
+        </div>
+
+        {% if groups %}
+            <div class="row">
+                {% for group in groups %}
+                    <div class="col-md-4 mb-4">
+                        <div class="card h-100">
+                            <div class="card-body">
+                                <h5 class="card-title">{{ group.name }}</h5>
+                                <p class="card-text">{{ group.description }}</p>
+                                <p class="card-text">Participants: {{ group.participantships.count }}</p>
+                                {% if user == group.participantships.first.user %}
+                                    <button id="shareGroupBtn" class="btn btn-primary" data-join-path="{% url 'join_group' group.id %}" title="Copy invite link">Share</button>
+                                {% endif %}
+                                <a href="{% url 'group' group.id %}" class="btn btn-outline-secondary">View Details</a>
+                            </div>
+                        </div>
+                    </div>
+                {% endfor %}
+            </div>
+        {% else %}
+            <p>You are not part of any groups yet. Create or join a group to get started!</p>
+        {% endif %}
+    </div>
+{% endblock %}

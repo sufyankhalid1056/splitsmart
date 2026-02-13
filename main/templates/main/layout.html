@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en">
+    <head>
+        <meta charset="UTF-8">
+        {% load static %}
+        <link rel="stylesheet" href="https://stackpath.bootstrapcdn.com/bootstrap/4.4.1/css/bootstrap.min.css" integrity="sha384-Vkoo8x4CGsO3+Hhxv8T/Q5PaXtkKtu6ug5TOeNV6gBiFeWPGFN9MuhOf23Q9Ifjh" crossorigin="anonymous">
+        <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+        <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.5/font/bootstrap-icons.css"></div>
+        <link rel="stylesheet" href="{% static 'css/styles.css' %}">
+        {% block title %}
+        {% endblock %}
+    </head>
+    <body>
+
+        <nav class="navbar navbar-expand-lg navbar-light bg-light border-bottom">
+            <div class="container d-flex align-items-center justify-content-between">
+                <div class="d-flex align-items-center">
+                    <a class="navbar-brand me-3" href="{% url 'index' %}">
+                        <img src="{% static 'assets/logo.svg' %}" alt="SplitSmart" style="height:48px;">
+                    </a>
+                </div>
+
+                <div class="d-flex align-items-center">
+
+                    <!-- Quick toggle button at the far right -->
+                    <div style="position:relative;">
+                        <button id="navToggleBtn" class="btn btn-outline-primary" title="Quick actions">☰</button>
+                        <div id="navPanel" class="nav-panel" style="display:none; right:0;">
+                            <div style="padding:12px; min-width:220px;">
+                                <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:8px;">
+                                    {% if user.is_authenticated %}<strong>{{ user }}</strong>{% else %}<strong>Guest User</strong>{% endif %}
+                                    <button class="btn btn-sm btn-ghost" data-close-navpanel>✕</button>
+                                </div>
+                                <div style="display:flex; flex-direction:column; gap:8px;">
+                                    <a class="btn btn-primary" href="{% url 'index' %}">Home</a>
+                                    {% if user.is_authenticated %}
+                                        <a class="btn btn-ghost" href="{% url 'group_add' %}">Create group</a>
+                                        <a class="btn btn-ghost" href="{% url 'joined_groups' %}">My groups</a>
+                                        <a class="btn btn-ghost" href="{% url 'logout' %}">Logout</a>
+                                    {% else %}
+                                        <a class="btn btn-ghost" href="{% url 'login' %}">Login</a>
+                                        <a class="btn btn-ghost" href="{% url 'register' %}">Register</a>
+                                    {% endif %}
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </nav>
+
+        {% block body %}
+        {% endblock %}
+
+        <footer>
+            <div class="container">
+            <p>&copy; 2025 SplitSmart. All rights reserved.</p>
+            </div>
+        </footer>
+
+        <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+        <script src="{% static 'js/main.js' %}"></script>
+
+    </body>
+</html>

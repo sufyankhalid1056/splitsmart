@@ -1,0 +1,36 @@
+{% extends "main/layout.html" %}
+
+{% block title %}
+    <title>SplitSmart | Login</title>
+{% endblock %}
+
+{% load static %}
+
+{% block body %}
+
+    <div class="d-flex justify-content-center align-items-center min-vh-100 bg-light">
+        <div class="card shadow-sm p-4" style="min-width: 400px; max-width: 500px; width: 100%;">
+            <form action="{% url 'login' %}" method="post">
+                <div class="container">
+                    <h2>Login</h2>
+                    <hr>
+                    {% if message %}
+                        <div>{{ message }}</div>
+                    {% endif %}
+
+                    <div class="form-group">
+                            {% csrf_token %}
+                            <label for="username"><b>User Name: </b></label>
+                            <input type="text" class="form-control" placeholder="Enter User Name" name="username" required>
+                            <label for="password"><b>Password: </b></label>
+                            <input type="password" class="form-control" placeholder="Enter Password" name="password" required>
+                            <hr>
+                            <button class="btn btn-primary" type="submit">Log in</button> 
+                            Don't have an account? <a href="{% url 'register' %}">Register here.</a>
+                    </div>
+                </div>
+            </form>
+        </div>
+    </div>
+        
+{% endblock %}

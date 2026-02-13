@@ -1,0 +1,98 @@
+{% extends "main/layout.html" %}
+
+{% block title %}
+    <title>SplitSmart | Homepage</title>
+{% endblock %}
+
+{% load static %}
+
+{% block body %}
+
+    <!--Hero Section-->
+    <section class="hero">
+        <div class="container">
+            <div class="row align-items-center">
+                <div class="col-lg-6 text-center text-lg-start">
+                    <h1>Share Expenses. Be Independent</h1>
+                    <p class="my-4">
+                        Manage your expenses effortlessly with SplitSmart. Whether you have to manage trip expenses among you and your friends or house expenditure with your family or mates we have got you covered.
+                    </p>
+                    {% if user.is_authenticated %}
+                        <a href="{% url 'group_add' %}" class="btn btn-primary">Create New Group</a>
+                    {% else %}
+                        <a href="{% url 'register' %}" class="btn btn-primary">Get Started</a>
+                    {% endif %}
+                </div>
+                <div class="col-lg-6 text-center mt-4 mt-lg-0">
+                    <img src="{% static 'assets/illustration-1.webp' %}" class="img-fluid rounded" alt="People exchanging skills">
+                </div>
+            </div>
+        </div>
+    </section>
+    <!-- Features Section -->
+    <section id="features" class="py-5">
+        <div class="container">
+            <h2 class="section-title text-center mb-4">Why SplitSmart?</h2>
+            <div class="row text-center">
+                <div class="col-md-4 mb-4">
+                    <div class="feature-icon mb-3">
+                        <i class="bi bi-people" style="font-size:2rem;"></i>
+                    </div>
+                    <h5>Group Expense Management</h5>
+                    <p>Easily create groups for trips, roommates, or family and track shared expenses in real time.</p>
+                </div>
+                <div class="col-md-4 mb-4">
+                    <div class="feature-icon mb-3">
+                        <i class="bi bi-calculator" style="font-size:2rem;"></i>
+                    </div>
+                    <h5>Automatic Splitting</h5>
+                    <p>Split bills and payments automatically. No more manual calculations or confusion.</p>
+                </div>
+                <div class="col-md-4 mb-4">
+                    <div class="feature-icon mb-3">
+                        <i class="bi bi-graph-up" style="font-size:2rem;"></i>
+                    </div>
+                    <h5>Clear Settlements</h5>
+                    <p>See who owes what at a glance and settle up with friends easily and transparently.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- How It Works -->
+    <section id="how-it-works" class="bg-light">
+        <div class="container">
+            <h2 class="section-title text-center">How It Works</h2>
+            <div class="row text-center">
+                <div class="col-md-4">
+                    <h5>1. Sign Up</h5>
+                    <p>Register on the platform and start managing your shared finances.</p>
+                </div>
+                <div class="col-md-4">
+                    <h5>2. Connect</h5>
+                    <p>Create Group with your family, friends, roommates, etc to start managing shared expenses efficiently.</p>
+                </div>
+                <div class="col-md-4">
+                    <h5>3. Ready to go!</h5>
+                    <p>Add expenses and we will manage it equally among all members equally!</p>
+                </div>
+            </div>
+        </div>
+    </section>
+    <!-- About Section -->
+    <section id="about">
+        <div class="container">
+            <h2 class="section-title text-center">About SplitSmart</h2>
+            <div class="row justify-content-center">
+                <div class="col-md-8 text-center">
+                    <p>
+                        SplitSmart makes group expense management and shared expenses management effortless.
+          Create groups, add expenses with equal or custom splits, and see a clear, minimal set of payments to settle balances.
+          Record payments to keep your group ledger accurate and keep the focus on collaborating — not calculating.
+                    </p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+{% endblock %}
